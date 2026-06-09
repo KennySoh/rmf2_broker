@@ -1,0 +1,50 @@
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+var _a;
+Object.defineProperty(exports, "__esModule", { value: true });
+const webAppModule_1 = require("@rmf/webAppModule");
+const express_1 = __importDefault(require("express"));
+const orion_1 = __importDefault(require("@rmf/orion"));
+const sharedlibrary_1 = require("@rmf/sharedlibrary");
+require("@rmf/databasedriver");
+const port = ((_a = process.env.PORT_RMF_PROXY) === null || _a === void 0 ? void 0 : _a.length) ? parseInt(process.env.PORT_RMF_PROXY) : 4000;
+const APP_NAME = "PROXY_SERVER";
+(0, sharedlibrary_1.setEnv)();
+function start() {
+    return __awaiter(this, void 0, void 0, function* () {
+        yield (0, sharedlibrary_1.initiate)("connector", undefined, undefined, process.env.RMF_LOGGER_HOST);
+        const local = (0, sharedlibrary_1.getLog)("local");
+        const network = (0, sharedlibrary_1.getLog)();
+        const data = (type, id, topic, host, data, time) => {
+            //StreamingEvent.emit("@EVENT",JSON.stringify({type,id,data,time,topic,host}));
+            local.debug("NEW DATA", type, id, data, time, topic, host);
+        };
+        const status = (type, id, data, time) => {
+            local.debug("NEW STATUS", type, id, data, time);
+        };
+        const web = (0, express_1.default)();
+        const app = yield webAppModule_1.WebApp.GetWebApp(sharedlibrary_1.SYSTEM_CONSTANT.DATABASE_CONNECTION, sharedlibrary_1.SYSTEM_CONSTANT.STREAM_CONNECTION, sharedlibrary_1.SYSTEM_CONSTANT.PUBLISH_CONNECTION, status, data, web);
+        const eventCallback = yield app.getEventCallback();
+        app.addWebModule((app => orion_1.default.create(app, {}, {})));
+        yield app.run(port, () => {
+            web.get("/", (a, b) => {
+                b.redirect("/docs");
+            });
+            network.debug(APP_NAME + " is running ", port);
+            return Promise.resolve();
+        });
+    });
+}
+start().then(() => {
+});

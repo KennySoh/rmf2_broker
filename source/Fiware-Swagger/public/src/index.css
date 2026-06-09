@@ -1,0 +1,54 @@
+table.table tr.ERROR td { color: red}
+table.table tr.DEBUG td  {color:green}
+table.table tr.INFO td { color: #6495ed;}
+table.table tr.WARN td { color:chocolate}
+table.table tr.FATAL td { color: darkmagenta}
+table.table tr.TRACE td { color:darkorange}
+
+html, body {
+  height: 100%; /* Ensure the html and body are full height */
+  margin: 0; /* Remove default margins */
+}
+
+.full-height {
+  height: 100vh; /* Full height of the viewport */
+}
+
+.row.full-height {
+  display: flex; /* Use flexbox for the row */
+}
+
+.column1 {
+  border: 1px solid #ccc; /* Visualization */
+ padding-right: 0 !important;
+}
+
+.column2 {
+  max-height: 100%; /* Allow the column to take full height */
+  overflow-y: auto; /* Makes the column scrollable */
+  padding: 0 !important;
+ 
+}
+
+.scrollable {
+  height: 100%; /* Ensure that scrollable content takes full height of the column */
+}
+
+
+li.nav-item {
+  padding: 0.5em; cursor: pointer;
+}
+li.nav-item > a{
+  color: black;
+  text-decoration: none;
+}
+li.nav-item:hover {
+  background-color: #ccc;
+}
+
+td ul li { list-style: none;    list-style: none;
+  display: inline;}
+
+  td ul li:not(:first-child)::before { 
+    margin: 0 2px 0 5px; content: ',';
+  } 

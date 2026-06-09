@@ -1,0 +1,33 @@
+{
+	"name": "@rmf/it_connectors",
+	"description": "",
+	"main": "target/index.js",
+	"scripts": {
+		"build": "tsc",
+		"start": "node target/index.js",
+		"seed": "node target/index.js seed",
+		"build:prod": "rm -rf target & cross-env NODE_OPTIONS=--openssl-legacy-provider node ../../node_modules/webpack/bin/webpack.js --config ./webpack.config.js",
+		"clean": "rm -rf target & rm ./package-lock.json"
+	},
+	"author": {
+		"name": "Wu Sin Wah",
+		"email": "wusw@artc.a-star.edu.sg",
+		"url": "https://www.a-star.edu.sg/artc"
+	},
+	"license": "UNLICENSED",
+	"dependencies": {
+		"@rmf/databasedriver": "file:../DatabaseDriver",
+		"@rmf/drivers": "file:../DriverBaseClasses",
+		"@rmf/orion": "file:../OrionBroker",
+		"@rmf/sharedlibrary": "file:../SharedLibrary",
+		"@rmf/webAppModule": "file:../RmfNodeJsWebApp",
+		"express": "4.21.1"
+	},
+	"devDependencies": {
+		"@types/express": "^4.17.21",
+		"webpack-node-externals": "^3.0.0"
+	},
+	"version": "0.1.0",
+	"types": "./source",
+	"private": true
+}

@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-logger
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres-logger
+  template:
+    metadata:
+      labels:
+        app: postgres-logger
+    spec:
+      containers:
+      - name: postgres-logger
+        image: mctdis/postgres-logger
+        ports:
+        - containerPort: 5431
+        env:
+          - name: POSTGRES_USER
+            value: "ngb"
+          - name: POSTGRES_PASSWORD
+            value: "ngb"
+          - name: POSTGRES_DB
+            value: "ngb"
+          - name: PGDATA
+            value: /var/lib/postgresql/data/pgdata
+        command: ["postgres", "-p", "5431"]
+        livenessProbe:
+          exec:
+            command:
+              - pg_isready
+              - "-d"
+              - "ngb"
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data/
+          name: postgres-logger
+      volumes:
+      - name: postgres-logger
+        persistentVolumeClaim:
+          claimName: postgres-logger-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-logger
+spec:
+  selector:
+    app: postgres-logger
+  ports:
+    - name: postgres-logger
+      port: 5431
+      targetPort: 5431
+  type: ClusterIP
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-logger-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  volumeMode: Filesystem
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: nfs-client
+

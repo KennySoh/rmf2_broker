@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: it-connector
+  labels:
+    app: it-connector
+spec:
+  selector:
+    app: it-connector
+  ports:
+  - port: 4201
+    targetPort: 4201
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: it-connector
+  labels:
+    app: it-connector
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: it-connector
+  template:
+    metadata:
+      labels:
+        app: it-connector
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-dissimtech
+      containers:
+        - name: it-connector
+          image: mctdis/it-connector
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: NAME
+              value: "it_connector"
+            - name: PORT
+              value: "4201"
+            - name: LOGGER
+              value: "swagger"
+            - name: HOST_CONNECTOR
+              value: "it-connector"
+          ports:
+            - containerPort: 4201
+          readinessProbe: 
+            httpGet:
+              path: /docs
+              port: 4201
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /docs
+              port: 4201
+            initialDelaySeconds: 10
+            periodSeconds: 10

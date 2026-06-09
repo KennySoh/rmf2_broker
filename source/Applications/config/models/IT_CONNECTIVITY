@@ -1,0 +1,49 @@
+Connection:
+  description: This entity represents a database connection.
+  properties:
+    connection_id:
+      description: Primary key for the connection.
+      type: integer
+    connection_name:
+      description: Name of the connection.
+      type: string
+    database_driver:
+      description: database driver name.
+      type: string
+    active:
+      description: database is active
+      type: integer
+    configuration:
+      description: Indicates if the connection is encrypted.
+      type: object
+      properties:
+        host:
+          description: Hostname or IP address of the database server.
+          type: string
+        port:
+          description: Port number of the database server.
+          type: integer
+        database_name:
+          description: Name of the database.
+          type: string
+        username:
+          description: Username for the database connection.
+          type: string
+        password:
+          description: Password for the database connection.
+          type: string
+    status:
+      description: Status of the database connection
+      type: string
+    createDate:
+      description: Creation Date
+      type: date
+    updateDate:
+      description: Last update Date
+      type: date
+    createBy:
+      description: Created by
+      type: string
+    updateBy:
+      description: Updated by
+      type: string

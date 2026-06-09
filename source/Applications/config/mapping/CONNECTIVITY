@@ -1,0 +1,101 @@
+#ModelSchema:
+  #IT_CONNECTIVITY
+#SOURCE:
+  {
+    "mode": "query",
+    "query": "#STATUS_QUERY"
+  }
+#DATA:
+{
+    "id": {
+      "type": "string",
+      "info": "[id]",
+      "typeName": "string"
+    },
+    "type":{
+      "type": "string",
+      "info": "database_connectivity",
+      "typeName": "string"
+    },
+    "connection_id": {
+      "type": "string",
+      "info": "[id]",
+      "typeName": "string"
+    },
+    "connection_name": {
+      "type": "string",
+      "info": "[description]",
+      "typeName": "string"
+    },
+    "database_driver": {
+      "type": "string",
+      "info": "[type]",
+      "typeName": "string"
+    },
+    "active": {
+      "type": "string",
+      "info": null,
+      "typeName": "string"
+    },
+    "configuration": {
+      "type": "object",
+      "typeName": "object",
+      "info": {
+        "host": {
+          "type": "string",
+          "info": "=data['child']?.['host']",
+          "typeName": "string"
+        },
+        "port": {
+          "type": "string",
+          "info": "=data['child']?.['port']",
+          "typeName": "integer"
+        },
+        "database_name": {
+          "type": "string",
+          "info": "=data['child']?.['database']",
+          "typeName": "string"
+        },
+        "username": {
+          "type": "string",
+          "info": null,
+          "typeName": "string"
+        },
+        "password": {
+          "type": "string",
+          "info": null,
+          "typeName": "string"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "info": "[status_status]",
+      "typeName": "string"
+    },
+    "createDate": {
+      "type": "date",
+      "info": "[CreationTime]",
+      "typeName": "date"
+    },
+    "updateDate": {
+      "type": "date",
+      "info": "[UpdateTime]",
+      "typeName": "date"
+    },
+    "createBy": {
+      "type": "string",
+      "info": "[created_by]",
+      "typeName": "string"
+    },
+    "updateBy": {
+      "type": "string",
+      "info": "[updated_by]",
+      "typeName": "string"
+    }
+  }
+  #CONTEXT:
+  [
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld"
+  ]
+  

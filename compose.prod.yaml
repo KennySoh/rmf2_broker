@@ -1,0 +1,200 @@
+networks:
+  rmf-network:
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.10.0.0/16
+services:
+  scorpio:
+    build:
+      dockerfile: ./Containers/scorpio.Dockerfile
+    environment:
+      DBHOST: ${HOST_POSTGRES}
+    ports:
+      - "9090:${PORT_NGSI_LD}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      rmf-network:
+        aliases:
+        - ${HOST_NGSI_LD}
+    labels:
+      description: NGSI-LD Context broker
+  postgres:
+    build:
+      context: ./Containers/Postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    networks:
+      rmf-network:
+        aliases:
+        - ${HOST_POSTGRES}
+    volumes:
+      - ./data_volume/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready", "-d", "${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 60s
+      retries: 5
+  proxy:
+    container_name: "rmf_proxy"
+    build:
+      dockerfile: ./Containers/RmfProxy.Dockerfile
+      args: 
+        NAME: "rmf_proxy"
+        PORT: ${PORT_RMF_PROXY}
+        LOGGER: ${HOST_RMF_PROXY}
+        BUILD: ${BUILD}
+    ports:
+      - "${EXPOSED_RMF_PROXY}:${PORT_RMF_PROXY}"
+    networks:
+      rmf-network:
+        aliases:
+        - ${HOST_RMF_PROXY}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      
+
+  redis:
+    image: redis:latest
+    networks:
+      rmf-network:
+        aliases:
+        - ${HOST_REDIS}
+    healthcheck:
+      test: [ "CMD", "redis-cli", "--raw", "incr", "ping" ]
+  mongodb:
+    image: mongo:latest
+    networks:
+      rmf-network:
+        aliases:
+        - ${HOST_MONGO}
+    container_name: rmf-mongodb
+    volumes:
+      - ./data_volume/mongodb:/data/db
+    healthcheck:
+      test: ["CMD","mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+  orion:
+    container_name: orion
+    image: fiware/orion
+    command:
+      -dbURI mongodb://${HOST_MONGO}:${PORT_MONGO}
+    networks:
+      rmf-network:
+        aliases:
+        - ${HOST_NGSI_V2}
+    depends_on:
+      mongodb: 
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://${HOST_NGSI_V2}:${PORT_NGSI_V2}/v2/"]
+      timeout: 10s
+      interval: 10s
+      retries: 3
+  rabbitmq:
+    image: rabbitmq:3-management
+    networks:
+      rmf-network:
+        aliases:
+        - ${HOST_AMQP}
+    ports:
+      - "${EXPOSED_AMQP_ADMIN}:${PORT_AMQP_ADMIN}"
+    healthcheck:
+      test: "rabbitmq-diagnostics -q ping"
+      timeout: 5s
+      interval: 10s
+      retries: 3
+  eventmgr:
+    container_name: "evt_mgr"
+    build:
+      dockerfile: ./Containers/EventMgr.Dockerfile
+      args: 
+        BUILD: ${BUILD}
+        NAME: "event_mgr"
+        PORT: ${PORT_EVENT_MGR}
+        LOGGER: ${HOST_EVENT_MGR}
+    networks:
+      rmf-network:
+        aliases:
+        - ${HOST_EVENT_MGR}
+    ports:
+    - "${EXPOSED_EVENT_MGR}:${PORT_EVENT_MGR}"
+    depends_on:
+      redis:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+  it-connector:
+    container_name: "it_connector"
+    
+    build:
+      dockerfile: ./Containers/DataConnectors.Dockerfile
+      args: 
+        BUILD: ${BUILD}
+        NAME: "it_connector"
+        PORT: ${PORT_CONNECTOR}
+        LOGGER: ${HOST_SWAGGER}
+    networks:
+      rmf-network:
+        aliases:
+        - ${HOST_CONNECTOR}
+    ports:
+    - "${EXPOSED_CONNECTOR}:${PORT_CONNECTOR}"
+    depends_on:
+      redis:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://${HOST_CONNECTOR}:${PORT_CONNECTOR}/docs || exit 1
+      timeout: 10s
+      interval: 10s
+      retries: 3
+  rmf-swagger:
+    container_name: "rmf-swagger"
+    build:
+      dockerfile: ./Containers/FiwareSwagger.Dockerfile
+      args: 
+        BUILD: ${BUILD}
+        NAME: "rmf-swagger"
+        PORT: ${PORT_SWAGGER}
+        LOGGER: "#"
+    networks:
+      rmf-network:
+        aliases:
+        - ${HOST_SWAGGER}
+    ports:
+    - "${EXPOSED_SWAGGER}:${PORT_SWAGGER}"
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://${HOST_SWAGGER}:${PORT_SWAGGER} || exit 1
+      timeout: 10s
+      retries: 3
+      interval: 10s
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      orion:
+        condition: service_healthy
+      scorpio:
+        condition: service_healthy 
+      it-connector:
+        condition: service_healthy

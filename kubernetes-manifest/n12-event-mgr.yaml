@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: event-mgr
+  labels:
+    app: event-mgr
+spec:
+  selector:
+    app: event-mgr
+  ports:
+  - port: 4203
+    targetPort: 4203
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-mgr
+  labels:
+    app: event-mgr
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-mgr
+  template:
+    metadata:
+      labels:
+        app: event-mgr
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-dissimtech
+      containers:
+        - name: event-mgr
+          image: mctdis/event-mgr
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: NAME
+              value: "event_mgr"
+            - name: PORT
+              value: "4203"
+            - name: LOGGER
+              value: "event-mgr"
+            - name: HOST_CONNECTOR
+              value: "event-mgr"
+          ports:
+            - containerPort: 4203

@@ -1,0 +1,20 @@
+{
+  "name": "monitoring",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start":"env-cmd -f ./.env cross-env MODE=PRODUCTION node ./target/index.js",		
+    "build": "rm -rf ./target & tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/express": "4.17",
+    "@types/tcp-ping": "^0.1.6",
+    "express": "4.21",
+		"@rmf/sharedlibrary": "file:../SharedLibrary",
+    "tcp-ping": "^0.1.1"
+  }
+}

@@ -1,0 +1,275 @@
+pipeline {
+    agent { label 'artc-rmf' }
+    options {
+        disableConcurrentBuilds(abortPrevious: true)
+        skipStagesAfterUnstable()
+        buildDiscarder(logRotator(numToKeepStr:'10'))
+    }
+
+    environment {
+        REPOSITORY="mctdis"
+        PROJECT_NAME = "dsvc-rmf"
+        SERVICE_NAME="it-connector"
+        DOCKERFILE_PATH="Containers/DataConnectors.Dockerfile"
+        KUBERNETES_MANIFEST="n10-it-connector.yaml" 
+
+        // Other Credentials
+        DEFAULT_BRANCH = "development"
+        LANGUAGE = 'nodejs' // angular, dotnet, nodejs, go, python
+        IMAGE_BUILD_TAG_PREFIX = "$REPOSITORY/$SERVICE_NAME"
+        BASE_IMAGE_TAG = "$REPOSITORY/rmf-base:latest"   
+        DOCKERHUB_CREDENTIALS_ID = 'dockerhub-lauxy1'
+        NEXUS_CREDENTIALS_ID = "nexus-lauxy1"
+        ZAP_TARGET_URL = "https://dev.mf.platform/dsvc-rmf/it-connector/swagger" 
+    }
+
+    stages {
+        stage('CONTINUOUS INTEGRATION') {
+            environment {
+                ENVIRONMENT = "ci"
+                IMAGE_BUILD_TAG = "$IMAGE_BUILD_TAG_PREFIX:ci$BUILD_NUMBER"
+            }
+            stages {
+                stage('Docker Build & Push') {
+                    steps {
+                        script {
+                            withCredentials([usernamePassword(credentialsId: env.DOCKERHUB_CREDENTIALS_ID, usernameVariable: 'DOCKERHUB_USERNAME', passwordVariable: 'DOCKERHUB_PASSWORD')]) {
+                                sh 'docker login -u "$DOCKERHUB_USERNAME" -p "$DOCKERHUB_PASSWORD"'
+
+                                // Build image for N10-itconnector
+                                sh 'docker build -f "$DOCKERFILE_PATH" -t "$IMAGE_BUILD_TAG" --build-arg BASE_IMAGE=$REPOSITORY/rmf-base:latest .'
+                            }
+                        }
+                    }
+                }
+
+                stage('[Image Scan] TRIVY') {
+                    steps {
+                        sh '''
+                        sudo mkdir -p /opt/trivy-scan/trivy-reports/$PROJECT_NAME-$SERVICE_NAME/
+                        sudo bash /opt/trivy-scan/trivy-scan2.sh $IMAGE_BUILD_TAG $PROJECT_NAME $SERVICE_NAME $BUILD_NUMBER
+                        sudo cp /opt/trivy-scan/trivy-reports/$PROJECT_NAME-$SERVICE_NAME/trivy-report-$BUILD_NUMBER.html ./trivy-report.html
+                        '''
+                        // sudo touch /opt/trivy-scan/trivy-reports/$PROJECT_NAME-$SERVICE_NAME/trivy-report-$BUILD_NUMBER.html
+                        withCredentials([
+                            usernamePassword(
+                                credentialsId: "$NEXUS_CREDENTIALS_ID",
+                                usernameVariable: 'NEXUS_USERNAME',
+                                passwordVariable: 'NEXUS_PASSWORD'
+                            )
+                        ]) {
+                            sh 'sudo curl -v -u $NEXUS_USERNAME:$NEXUS_PASSWORD --upload-file /opt/trivy-scan/trivy-reports/$PROJECT_NAME-$SERVICE_NAME/trivy-report-$BUILD_NUMBER.html https://tools.mf.platform/nexus/repository/$PROJECT_NAME/$SERVICE_NAME/trivy-report-$BUILD_NUMBER.html'
+                        }
+                    }
+                    post {
+                    // Clean & Publish HTML after build
+                        always {
+                            publishHTML(target: [
+                                allowMissing: true,
+                                alwaysLinkToLastBuild: true,
+                                keepAll: true,
+                                reportDir: "",
+                                reportFiles: "trivy-report.html",
+                                reportName: 'Trivy Vulnerability Report',
+                                reportTitles: 'Trivy Vulnerability Report'
+                            ])
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('CONTINUOUS DEPLOYMENT - DEV') {
+            environment {
+                ENVIRONMENT = "dev"
+                NAMESPACE = "dsvc-dev"
+                IMAGE_BUILD_TAG = "$IMAGE_BUILD_TAG_PREFIX:d$BUILD_NUMBER"
+                ZAP_REPORT_FILENAME = 'zap-report'
+            }
+            stages {
+                stage('[Image] Docker Push') {
+                    steps {
+                        sh 'docker build -f "$DOCKERFILE_PATH" -t "$IMAGE_BUILD_TAG" --build-arg BASE_IMAGE=$REPOSITORY/rmf-base:latest .'
+                        sh 'docker push "$IMAGE_BUILD_TAG"'
+                    }
+                }
+
+                stage('Apply Manifest file to Deploy to Cluster for Dev') {
+                    steps {
+                        sh 'kubectl apply -f kubernetes-manifest/$KUBERNETES_MANIFEST -n $NAMESPACE'
+                        sh 'kubectl set image deployment/$SERVICE_NAME $SERVICE_NAME=$REPOSITORY/$SERVICE_NAME:d$BUILD_NUMBER -n $NAMESPACE'
+                        sh 'kubectl get deploy,po,pvc,svc,ing,cm,secret -n $NAMESPACE'
+                    }
+                }
+
+
+                stage('[DAST] Run OWASP ZAP Analysis - WebApp') {
+                    when {
+                        allOf {
+                            expression {
+                                return env.ZAP_TARGET_URL
+                            };
+                            environment(name: 'LANGUAGE', value: 'angular')
+                        }
+                    }
+                    steps {
+                        sh '''
+                        mkdir -p zap
+                        sudo docker run --user root --name owasp-$SERVICE_NAME-$BUILD_NUMBER \
+                        -v $WORKSPACE/zap:/zap/wrk/:rw \
+                        -t softwaresecurityproject/zap-stable \
+                        zap-baseline.py -t $ZAP_TARGET_URL \
+                        -g gen.conf \
+                        -r $ZAP_REPORT_FILENAME.html \
+                        -I
+                        '''
+                    }
+                    post {
+                        always {    
+                            sh '''
+                            docker rm owasp-$SERVICE_NAME-$BUILD_NUMBER
+                            '''
+                        }
+                    }            
+                }
+
+                stage('[DAST] Run OWASP ZAP Analysis - API') {
+                    when {
+                        allOf {
+                            expression {
+                                return env.ZAP_TARGET_URL
+                            };
+                            not {
+                                environment(name: 'LANGUAGE', value: 'angular')
+                            }
+                        }
+                    }
+                    steps {
+                        sh '''
+                        mkdir -p zap
+                        sudo docker run --user root --name owasp-$SERVICE_NAME-$BUILD_NUMBER \
+                        -v $WORKSPACE/zap:/zap/wrk/:rw \
+                        -t softwaresecurityproject/zap-stable \
+                        zap-api-scan.py -t $ZAP_TARGET_URL \
+                        -f openapi \
+                        -g backend.conf \
+                        -r $ZAP_REPORT_FILENAME.html \
+                        -I
+                        '''
+                    }
+                    post {
+                        always {
+                            sh '''
+                            docker rm owasp-$SERVICE_NAME-$BUILD_NUMBER
+                            '''
+                        }
+                    }            
+                }
+
+                stage('[DAST] Publish OWASP ZAP Report') {
+                    steps {
+                        withCredentials([
+                            usernamePassword(
+                                credentialsId: "$NEXUS_CREDENTIALS_ID",
+                                usernameVariable: 'NEXUS_USERNAME',
+                                passwordVariable: 'NEXUS_PASSWORD'
+                            ),
+                        ]) {
+                            sh 'sudo curl -v -u $NEXUS_USERNAME:$NEXUS_PASSWORD --upload-file $WORKSPACE/zap/$ZAP_REPORT_FILENAME.html https://tools.mf.platform/nexus/repository/$PROJECT_NAME/$SERVICE_NAME/$ZAP_REPORT_FILENAME-$BUILD_NUMBER.html'
+                        }
+                        publishHTML([
+                            allowMissing: false,
+                            alwaysLinkToLastBuild: true,
+                            keepAll: true,
+                            reportDir: '',
+                            reportFiles: '$ZAP_REPORT_FILENAME.html',
+                            reportName: 'OWASP HTML Report',
+                            useWrapperFileDirectly: true,
+                        ]) 
+                    }
+                    post {
+                        always {         
+                            sh'''
+                            sudo rm $WORKSPACE/zap/$ZAP_REPORT_FILENAME.html
+                            '''
+                        }
+                    }            
+                }
+            }
+
+            post {
+                success {
+                    echo "Development deployment completed successfully."
+                }
+                failure {
+                    cleanWs(
+                        cleanWhenNotBuilt: false,
+                        deleteDirs: true,
+                        notFailBuild: true
+                    )
+                }
+            }
+        }
+        
+        /*
+        stage('User Approval for Production Deployment') {
+            steps {
+                script {
+                    def userInput = input(
+                        id: 'userApproval', message: 'Approve deployment to Production?',
+                        parameters: [
+                            choice(name: 'Proceed', choices: ['Yes', 'No'], description: 'Please check your deployment in dev. Choose Yes only when validated to proceed with production deployment')
+                        ]
+                    )
+                    
+                    if (userInput == 'Yes') {
+                        echo 'User approved. Proceeding with Production deployment...'
+                    } else {
+                        error('User did not approve deployment to Production. Aborting...')
+                    }
+                }
+            }
+        }
+
+        stage('CONTINUOUS DEPLOYMENT - PROD') {
+            environment {
+                ENVIRONMENT = 'prod'
+                NAMESPACE = "dsvc-prod"
+                IMAGE_BUILD_TAG = "$IMAGE_BUILD_TAG_PREFIX:p$BUILD_NUMBER"
+            }
+            when {
+                branch "$PROD_BRANCH"
+            }
+            stages {
+                stage('[Image] Build and Push') {
+                    steps {
+                        sh 'docker build -f "$DOCKERFILE_PATH" -t "$IMAGE_BUILD_TAG" --build-arg BASE_IMAGE=$REPOSITORY/rmf-base:latest .'
+                        sh 'docker push "$IMAGE_BUILD_TAG"'
+                    }
+                }
+
+                stage('Apply Manifest file to Deploy to Cluster') {
+                    steps {
+                        sh 'kubectl apply -f kubernetes-manifest/$KUBERNETES_MANIFEST -n $NAMESPACE'
+                        sh 'kubectl set image deployment/$SERVICE_NAME $SERVICE_NAME=$REPOSITORY/$SERVICE_NAME:p$BUILD_NUMBER -n $NAMESPACE'
+                        sh 'kubectl get deploy,po,pvc,svc,ing,cm,secret -n $NAMESPACE'
+                    }
+                }
+                
+            }
+            post {
+                success {
+                    echo "Production deployment completed successfully."
+                }
+                failure {
+                    cleanWs(
+                        cleanWhenNotBuilt: false,
+                        deleteDirs: true,
+                        notFailBuild: true
+                    )
+                }
+            }
+        }
+    */
+    }
+}

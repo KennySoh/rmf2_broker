@@ -1,0 +1,33 @@
+{
+	"name": "@rmf/eventmanager",
+	"main": "target/index.js",
+	"scripts": {
+		"build": "rm -rf ./target & tsc",
+		"test": "jest",
+		"build:prod": "rm -rf target & cross-env NODE_OPTIONS=--openssl-legacy-provider node ../../node_modules/webpack/bin/webpack.js --config ./webpack.config.js",
+		"clean": "rm -rf target & rm ./package-lock.json"
+	},
+	"author": {
+		"name": "Wu Sin Wah",
+		"email": "wusw@artc.a-star.edu.sg",
+		"url": "https://www.a-star.edu.sg/artc"
+	},
+	"license": "UNLICENSED",
+	"description": "",
+	"dependencies": {
+		"@rmf/drivers": "file:../DriverBaseClasses",
+		"@rmf/eventdriver": "file:../EventDriver",
+		"@rmf/sharedlibrary": "file:../SharedLibrary",
+		"@rmf/webAppModule": "file:../RmfNodeJsWebApp",
+		"express": "4.21.1",
+		"js-yaml": "4.1.0"
+	},
+	"devDependencies": {
+		"@types/express": "^4.17.21",
+		"@types/js-yaml": "^4.0.9",
+		"webpack-node-externals": "^3.0.0"
+	},
+	"version": "0.1.0",
+	"types": "./source",
+	"private": true
+}

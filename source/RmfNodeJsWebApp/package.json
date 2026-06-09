@@ -1,0 +1,48 @@
+{
+	"name": "@rmf/webappmodule",
+	"description": "",
+	"main": "./target/index.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"build": "rm -rf target & tsc",
+		"build:prod": "rm -rf target & cross-env NODE_OPTIONS=--openssl-legacy-provider node ../../node_modules/webpack/bin/webpack.js --config ./webpack.config.js",
+		"start": "cd ../DataConnectors & npm start",
+		"clean": "rm -rf target & rm ./package-lock.json"
+	},
+	"author": {
+		"name": "Wu Sin Wah",
+		"email": "wusw@artc.a-star.edu.sg",
+		"url": "https://www.a-star.edu.sg/artc"
+	},
+	"license": "UNLICENSED",
+	"dependencies": {
+		"@rmf/drivers": "file:../DriverBaseClasses",
+		"@rmf/eventdriver": "file:../EventDriver",
+		"@rmf/sharedlibrary": "file:../SharedLibrary",
+		"cors": "^2.8.5",
+		"express": "4.21.1",
+		"express-session": "^1.18.0",
+		"js-yaml": "4.1.0",
+		"log4js": "6.9.1",
+		"memorystore": "^1.6.7",
+		"multer": "^1.4.5-lts.1",
+		"readline": "1.3.0",
+		"redis": "4.7.0",
+		"socket.io": "4.8.0",
+		"uuid": "10.0.0"
+	},
+	"devDependencies": {
+		"@types/cors": "^2.8.17",
+		"@types/js-yaml": "4.0.9",
+		"@types/multer": "^1.4.11",
+		"@types/node": "18",
+		"@types/redis": "^4.0.11",
+		"@types/socket.io": "^3.0.1",
+		"@types/uuid": "^10.0.0",
+		"webpack-node-externals": "^3.0.0",
+		"@types/express": "^4.17.21"
+	},
+	"version": "0.1.0",
+	"types": "./source",
+	"private": true
+}

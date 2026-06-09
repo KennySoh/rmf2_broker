@@ -1,0 +1,55 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: rmf-logger
+  labels:
+    app: rmf-logger
+spec:
+  selector:
+    app: rmf-logger
+  ports:
+  - port: 4205
+    targetPort: 4205
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rmf-logger
+  labels:
+    app: rmf-logger
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rmf-logger
+  template:
+    metadata:
+      labels:
+        app: rmf-logger
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-dissimtech
+      containers:
+        - name: rmf-logger
+          image: mctdis/rmf-logger
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: NAME
+              value: "rmf_logger"
+            - name: PORT
+              value: "4205"
+            - name: LOGGER
+              value: "rmf_logger"
+            - name: HOST_CONNECTOR
+              value: "rmf-logger"
+          ports:
+            - containerPort: 4205
+          readinessProbe: 
+            httpGet:
+              path: /docs
+              port: 4205
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+      restartPolicy: Always

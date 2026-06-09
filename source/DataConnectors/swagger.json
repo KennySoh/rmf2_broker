@@ -1,0 +1,2362 @@
+{
+	"openapi": "3.0.1",
+	"info": {
+		"title": "Intelligence edge platform (undefined)",
+		"description": "Restfull API for Orca Platform\n Back to [home](/app) ",
+		"contact": {
+			"email": "wusw@artc.a-star.edu.sg"
+		},
+		"version": "1.0.0"
+	},
+	"servers": [
+		{
+			"url": "/"
+		}
+	],
+	"security": [
+		{
+			"oauth2": []
+		}
+	],
+	"components": {
+		"securitySchemes": {
+			"oauth2": {
+				"type": "oauth2",
+				"flows": {
+					"password": {
+						"tokenUrl": "https://localhost:43398/connect/token",
+						"scopes": {
+							"openid": "baseline API"
+						}
+					}
+				}
+			}
+		}
+	},
+	"tags": [
+		{
+			"name": "system"
+		},
+		{
+			"name": "database"
+		},
+		{
+			"name": "query"
+		},
+		{
+			"name": "database (@status)"
+		}
+	],
+	"paths": {
+		"/apis/driver": {
+			"get": {
+				"tags": [
+					"system"
+				],
+				"description": "description",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/driver/{name}": {
+			"get": {
+				"tags": [
+					"system"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"name": {
+												"type": "string",
+												"description": ""
+											},
+											"type": {
+												"type": "string",
+												"description": ""
+											},
+											"key": {
+												"type": "boolean",
+												"description": ""
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "not found"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/apis/status/{name}": {
+			"get": {
+				"tags": [
+					"system"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					},
+					{
+						"description": "",
+						"name": "force",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"type": "string"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"objectName": "out",
+									"acceptType": "application/json",
+									"properties": {
+										"status": {
+											"type": "string",
+											"description": ""
+										}
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/entities": {
+			"get": {
+				"tags": [
+					"system"
+				],
+				"description": "description",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "string array"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/query": {
+			"get": {
+				"tags": [
+					"query"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"description": "",
+						"name": "desc",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"type": "string"
+					}
+				],
+				"responses": {
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			},
+			"post": {
+				"tags": [
+					"query"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"description": "",
+						"name": "desc",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"type": "string"
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {}
+							}
+						}
+					}
+				},
+				"responses": {
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/query/{name}": {
+			"get": {
+				"tags": [
+					"query"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					},
+					{
+						"description": "",
+						"name": "source",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"type": "string"
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"objectName": "Response_query",
+									"acceptType": "application/json",
+									"properties": {
+										"count": {
+											"type": "integer",
+											"description": ""
+										},
+										"data": {
+											"type": "array",
+											"description": "",
+											"child": {
+												"objectName": "data",
+												"acceptType": "application/json",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": ""
+													},
+													"query": {
+														"type": "string",
+														"description": ""
+													},
+													"desc": {
+														"type": "string",
+														"description": ""
+													},
+													"CreationTime": {
+														"type": "string",
+														"example": "2024-07-07T11:20:19.469Z",
+														"description": "Date String"
+													},
+													"UpdateTime": {
+														"type": "string",
+														"example": "2024-07-07T11:20:19.469Z",
+														"description": "Date String"
+													},
+													"createdBy": {
+														"type": "string",
+														"description": ""
+													},
+													"updatedBy": {
+														"type": "string",
+														"description": ""
+													}
+												}
+											},
+											"items": {
+												"objectName": "data",
+												"acceptType": "application/json",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": ""
+													},
+													"query": {
+														"type": "string",
+														"description": ""
+													},
+													"desc": {
+														"type": "string",
+														"description": ""
+													},
+													"CreationTime": {
+														"type": "string",
+														"example": "2024-07-07T11:20:19.469Z",
+														"description": "Date String"
+													},
+													"UpdateTime": {
+														"type": "string",
+														"example": "2024-07-07T11:20:19.469Z",
+														"description": "Date String"
+													},
+													"createdBy": {
+														"type": "string",
+														"description": ""
+													},
+													"updatedBy": {
+														"type": "string",
+														"description": ""
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			},
+			"post": {
+				"tags": [
+					"query"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					},
+					{
+						"description": "",
+						"name": "desc",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"type": "string"
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {}
+							}
+						}
+					}
+				},
+				"responses": {
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			},
+			"delete": {
+				"tags": [
+					"query"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "description",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/querytest": {
+			"post": {
+				"tags": [
+					"query"
+				],
+				"description": "description",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"": {
+										"type": "object",
+										"acceptType": "*",
+										"objectName": "",
+										"properties": {}
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"": {
+										"type": "object",
+										"acceptType": "*",
+										"objectName": "",
+										"properties": {}
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/entities/schema/SYSTEM/%40status": {
+			"get": {
+				"tags": [
+					"database (@status)"
+				],
+				"description": "description",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"name": {
+												"type": "string",
+												"description": ""
+											},
+											"type": {
+												"type": "string",
+												"description": ""
+											},
+											"key": {
+												"type": "boolean",
+												"description": ""
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/entities/SYSTEM/%40status": {
+			"get": {
+				"tags": [
+					"database (@status)"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"description": "",
+						"name": "q",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"schema": {
+							"type": "array"
+						}
+					},
+					{
+						"description": "",
+						"name": "page",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"type": "string"
+					},
+					{
+						"description": "",
+						"name": "size",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"type": "string"
+					},
+					{
+						"description": "",
+						"name": "project",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"enum": [
+									"id",
+									"description",
+									"status",
+									"update"
+								]
+							}
+						}
+					},
+					{
+						"description": "",
+						"name": "order",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"schema": {
+							"type": "string",
+							"enum": [
+								"id",
+								"description",
+								"status",
+								"update"
+							]
+						}
+					},
+					{
+						"description": "",
+						"name": "nc",
+						"in": "query",
+						"required": false,
+						"allowEmptyValue": true,
+						"schema": {
+							"type": "array"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"objectName": "Response_@status",
+									"acceptType": "application/json",
+									"properties": {
+										"count": {
+											"type": "integer",
+											"description": ""
+										},
+										"data": {
+											"type": "array",
+											"description": "",
+											"child": {
+												"objectName": "data",
+												"acceptType": "application/json",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": ""
+													},
+													"description": {
+														"type": "string",
+														"description": ""
+													},
+													"status": {
+														"type": "string",
+														"description": ""
+													},
+													"update": {
+														"type": "string",
+														"example": "2024-07-07T11:20:19.470Z",
+														"description": "Date String"
+													}
+												}
+											},
+											"items": {
+												"objectName": "data",
+												"acceptType": "application/json",
+												"properties": {
+													"id": {
+														"type": "string",
+														"description": ""
+													},
+													"description": {
+														"type": "string",
+														"description": ""
+													},
+													"status": {
+														"type": "string",
+														"description": ""
+													},
+													"update": {
+														"type": "string",
+														"example": "2024-07-07T11:20:19.470Z",
+														"description": "Date String"
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/connection": {
+			"get": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [],
+				"responses": {
+					"200": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/connection/{name}": {
+			"get": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"properties": {
+											"name": {
+												"type": "string",
+												"description": ""
+											},
+											"type": {
+												"type": "string",
+												"description": ""
+											},
+											"key": {
+												"type": "boolean",
+												"description": ""
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "description",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "not found"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/apis/connect/SQLServer": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config": {
+										"type": "object",
+										"acceptType": "*",
+										"objectName": "config",
+										"properties": {
+											"host": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"userName": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"password": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"port": {
+												"type": "integer",
+												"description": "",
+												"required": false
+											},
+											"database": {
+												"type": "string",
+												"description": "",
+												"required": false
+											}
+										}
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config": {
+										"type": "object",
+										"acceptType": "*",
+										"objectName": "config",
+										"properties": {
+											"host": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"userName": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"password": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"port": {
+												"type": "integer",
+												"description": "",
+												"required": false
+											},
+											"database": {
+												"type": "string",
+												"description": "",
+												"required": false
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/update/SQLServer/{name}": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"userName": {
+										"type": "string"
+									},
+									"password": {
+										"type": "string"
+									},
+									"port": {
+										"type": "integer"
+									},
+									"database": {
+										"type": "string"
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"userName": {
+										"type": "string"
+									},
+									"password": {
+										"type": "string"
+									},
+									"port": {
+										"type": "integer"
+									},
+									"database": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/connect/Postgres": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config": {
+										"type": "object",
+										"acceptType": "*",
+										"objectName": "config",
+										"properties": {
+											"host": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"port": {
+												"type": "integer",
+												"description": "",
+												"required": false
+											},
+											"userName": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"password": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"database": {
+												"type": "string",
+												"description": "",
+												"required": false
+											}
+										}
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config": {
+										"type": "object",
+										"acceptType": "*",
+										"objectName": "config",
+										"properties": {
+											"host": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"port": {
+												"type": "integer",
+												"description": "",
+												"required": false
+											},
+											"userName": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"password": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"database": {
+												"type": "string",
+												"description": "",
+												"required": false
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/update/Postgres/{name}": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"port": {
+										"type": "integer"
+									},
+									"userName": {
+										"type": "string"
+									},
+									"password": {
+										"type": "string"
+									},
+									"database": {
+										"type": "string"
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"port": {
+										"type": "integer"
+									},
+									"userName": {
+										"type": "string"
+									},
+									"password": {
+										"type": "string"
+									},
+									"database": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/connect/FlatFile": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config_host": {
+										"type": "string",
+										"description": ""
+									},
+									"config_file": {
+										"type": "string",
+										"format": "binary",
+										"description": ""
+									},
+									"config_header": {
+										"type": "boolean",
+										"description": ""
+									},
+									"config_delimiter": {
+										"type": "string",
+										"description": ""
+									},
+									"config_config": {
+										"type": "object",
+										"description": "column type json, {column_name: integer|number|date|string}",
+										"items": {
+											"objectName": "",
+											"acceptType": "application/json",
+											"properties": {}
+										}
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config_host": {
+										"type": "string",
+										"description": ""
+									},
+									"config_file": {
+										"type": "string",
+										"format": "binary",
+										"description": ""
+									},
+									"config_header": {
+										"type": "boolean",
+										"description": ""
+									},
+									"config_delimiter": {
+										"type": "string",
+										"description": ""
+									},
+									"config_config": {
+										"type": "object",
+										"description": "column type json, {column_name: integer|number|date|string}",
+										"items": {
+											"objectName": "",
+											"acceptType": "application/json",
+											"properties": {}
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/update/FlatFile/{name}": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"file": {
+										"type": "string",
+										"format": "binary"
+									},
+									"header": {
+										"type": "integer"
+									},
+									"delimiter": {
+										"type": "string"
+									},
+									"config": {
+										"type": "string"
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"file": {
+										"type": "string",
+										"format": "binary"
+									},
+									"header": {
+										"type": "integer"
+									},
+									"delimiter": {
+										"type": "string"
+									},
+									"config": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/connect/RestApi": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config": {
+										"type": "object",
+										"acceptType": "*",
+										"objectName": "config",
+										"properties": {
+											"host": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"auth": {
+												"type": "complexModel",
+												"description": "",
+												"required": false
+											},
+											"scope": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"headers": {
+												"type": "object",
+												"description": "",
+												"required": false
+											},
+											"body": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"method": {
+												"type": "dropdown",
+												"description": "",
+												"required": false
+											},
+											"callback": {
+												"type": "string",
+												"description": "",
+												"required": false
+											}
+										}
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config": {
+										"type": "object",
+										"acceptType": "*",
+										"objectName": "config",
+										"properties": {
+											"host": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"auth": {
+												"type": "complexModel",
+												"description": "",
+												"required": false
+											},
+											"scope": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"headers": {
+												"type": "object",
+												"description": "",
+												"required": false
+											},
+											"body": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"method": {
+												"type": "dropdown",
+												"description": "",
+												"required": false
+											},
+											"callback": {
+												"type": "string",
+												"description": "",
+												"required": false
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/update/RestApi/{name}": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"auth": {
+										"type": "object",
+										"acceptType": "*",
+										"objectName": "auth",
+										"properties": {
+											"userId": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"password": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"authUrl": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"ClientId": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"ClientSecret": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"Interval": {
+												"type": "integer",
+												"description": "",
+												"required": false
+											}
+										}
+									},
+									"scope": {
+										"type": "string"
+									},
+									"headers": {
+										"type": "string"
+									},
+									"body": {
+										"type": "string"
+									},
+									"method": {
+										"type": "string"
+									},
+									"callback": {
+										"type": "string"
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"auth": {
+										"type": "object",
+										"acceptType": "*",
+										"objectName": "auth",
+										"properties": {
+											"userId": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"password": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"authUrl": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"ClientId": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"ClientSecret": {
+												"type": "string",
+												"description": "",
+												"required": false
+											},
+											"Interval": {
+												"type": "integer",
+												"description": "",
+												"required": false
+											}
+										}
+									},
+									"scope": {
+										"type": "string"
+									},
+									"headers": {
+										"type": "string"
+									},
+									"body": {
+										"type": "string"
+									},
+									"method": {
+										"type": "string"
+									},
+									"callback": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/connect/MongoDB": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config_host": {
+										"type": "string",
+										"description": ""
+									},
+									"config_port": {
+										"type": "integer",
+										"description": ""
+									},
+									"config_database": {
+										"type": "string",
+										"description": ""
+									},
+									"config_poolSize": {
+										"type": "integer",
+										"description": ""
+									},
+									"config_TLSCAFile": {
+										"type": "string",
+										"format": "binary",
+										"description": ""
+									},
+									"config_allowInvalidHost": {
+										"type": "boolean",
+										"description": ""
+									},
+									"config_tlsCertificateKeyFile": {
+										"type": "string",
+										"format": "binary",
+										"description": ""
+									},
+									"config_tlsCertificateKeyFilePassword": {
+										"type": "string",
+										"description": ""
+									},
+									"config_authuser": {
+										"type": "string",
+										"description": ""
+									},
+									"config_authpassword": {
+										"type": "string",
+										"description": ""
+									},
+									"config_authMechanism": {
+										"type": "string",
+										"enum": [
+											"",
+											"DEFAULT",
+											"GSSAPI",
+											"PLAIN",
+											"MONGODB-X509",
+											"MONGODB-CR",
+											"SCRAM-SHA-1",
+											"SCRAM-SHA-256"
+										],
+										"description": ""
+									},
+									"config_authSource": {
+										"type": "string",
+										"description": ""
+									},
+									"config_signature": {
+										"type": "string",
+										"description": ""
+									},
+									"config_protocol": {
+										"type": "string",
+										"enum": [
+											"",
+											"srv"
+										],
+										"description": ""
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config_host": {
+										"type": "string",
+										"description": ""
+									},
+									"config_port": {
+										"type": "integer",
+										"description": ""
+									},
+									"config_database": {
+										"type": "string",
+										"description": ""
+									},
+									"config_poolSize": {
+										"type": "integer",
+										"description": ""
+									},
+									"config_TLSCAFile": {
+										"type": "string",
+										"format": "binary",
+										"description": ""
+									},
+									"config_allowInvalidHost": {
+										"type": "boolean",
+										"description": ""
+									},
+									"config_tlsCertificateKeyFile": {
+										"type": "string",
+										"format": "binary",
+										"description": ""
+									},
+									"config_tlsCertificateKeyFilePassword": {
+										"type": "string",
+										"description": ""
+									},
+									"config_authuser": {
+										"type": "string",
+										"description": ""
+									},
+									"config_authpassword": {
+										"type": "string",
+										"description": ""
+									},
+									"config_authMechanism": {
+										"type": "string",
+										"enum": [
+											"",
+											"DEFAULT",
+											"GSSAPI",
+											"PLAIN",
+											"MONGODB-X509",
+											"MONGODB-CR",
+											"SCRAM-SHA-1",
+											"SCRAM-SHA-256"
+										],
+										"description": ""
+									},
+									"config_authSource": {
+										"type": "string",
+										"description": ""
+									},
+									"config_signature": {
+										"type": "string",
+										"description": ""
+									},
+									"config_protocol": {
+										"type": "string",
+										"enum": [
+											"",
+											"srv"
+										],
+										"description": ""
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/update/MongoDB/{name}": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"port": {
+										"type": "integer"
+									},
+									"database": {
+										"type": "string"
+									},
+									"poolSize": {
+										"type": "integer"
+									},
+									"TLSCAFile": {
+										"type": "string",
+										"format": "binary"
+									},
+									"allowInvalidHost": {
+										"type": "integer"
+									},
+									"tlsCertificateKeyFile": {
+										"type": "string",
+										"format": "binary"
+									},
+									"tlsCertificateKeyFilePassword": {
+										"type": "string"
+									},
+									"authuser": {
+										"type": "string"
+									},
+									"authpassword": {
+										"type": "string"
+									},
+									"authMechanism": {
+										"type": "string"
+									},
+									"authSource": {
+										"type": "string"
+									},
+									"signature": {
+										"type": "string"
+									},
+									"protocol": {
+										"type": "string"
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"port": {
+										"type": "integer"
+									},
+									"database": {
+										"type": "string"
+									},
+									"poolSize": {
+										"type": "integer"
+									},
+									"TLSCAFile": {
+										"type": "string",
+										"format": "binary"
+									},
+									"allowInvalidHost": {
+										"type": "integer"
+									},
+									"tlsCertificateKeyFile": {
+										"type": "string",
+										"format": "binary"
+									},
+									"tlsCertificateKeyFilePassword": {
+										"type": "string"
+									},
+									"authuser": {
+										"type": "string"
+									},
+									"authpassword": {
+										"type": "string"
+									},
+									"authMechanism": {
+										"type": "string"
+									},
+									"authSource": {
+										"type": "string"
+									},
+									"signature": {
+										"type": "string"
+									},
+									"protocol": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/connect/FileGroupReaders": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config_host": {
+										"type": "string",
+										"description": ""
+									},
+									"config_file": {
+										"type": "string",
+										"format": "binary",
+										"description": ""
+									},
+									"config_header": {
+										"type": "boolean",
+										"description": ""
+									},
+									"config_delimiter": {
+										"type": "string",
+										"description": ""
+									},
+									"config_config": {
+										"type": "object",
+										"description": "column type json, {column_name: integer|number|date|string}",
+										"items": {
+											"objectName": "",
+											"acceptType": "application/json",
+											"properties": {}
+										}
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"name": {
+										"type": "string"
+									},
+									"config_host": {
+										"type": "string",
+										"description": ""
+									},
+									"config_file": {
+										"type": "string",
+										"format": "binary",
+										"description": ""
+									},
+									"config_header": {
+										"type": "boolean",
+										"description": ""
+									},
+									"config_delimiter": {
+										"type": "string",
+										"description": ""
+									},
+									"config_config": {
+										"type": "object",
+										"description": "column type json, {column_name: integer|number|date|string}",
+										"items": {
+											"objectName": "",
+											"acceptType": "application/json",
+											"properties": {}
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/update/FileGroupReaders/{name}": {
+			"post": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"file": {
+										"type": "string",
+										"format": "binary"
+									},
+									"header": {
+										"type": "integer"
+									},
+									"delimiter": {
+										"type": "string"
+									},
+									"config": {
+										"type": "string"
+									}
+								}
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"host": {
+										"type": "string"
+									},
+									"file": {
+										"type": "string",
+										"format": "binary"
+									},
+									"header": {
+										"type": "integer"
+									},
+									"delimiter": {
+										"type": "string"
+									},
+									"config": {
+										"type": "string"
+									}
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"description": "example",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string",
+									"example": "Created"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		},
+		"/apis/delete/connection/{name}": {
+			"delete": {
+				"tags": [
+					"database"
+				],
+				"description": "description",
+				"parameters": [
+					{
+						"type": "string",
+						"name": "name",
+						"in": "path",
+						"required": true
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "done",
+						"content": {
+							"text/plain": {
+								"schema": {
+									"type": "string"
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "not signed in"
+					},
+					"403": {
+						"description": "unauthorized"
+					},
+					"404": {
+						"description": "not found"
+					}
+				}
+			}
+		}
+	}
+}

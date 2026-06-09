@@ -1,0 +1,35 @@
+#type
+abcdef
+#map
+{
+  "id": {
+    "type": "string",
+    "info": "=uuid.v4()",
+    "typeName": "string",
+  },
+  "type":{
+    "type": "string",
+    "info": "BTActionNodeStatusMessage",
+    "typeName": "string",
+  }
+  "taskid":{
+    "type": "string",
+    "info": "[taskid]",
+    "typeName": "string",
+  },
+  "tasktype":{
+    "type": "string",
+    "info": "[tasktype]",
+    "typeName": "string",
+  },
+  "taskstatus":{
+    "type": "string",
+    "info": "[taskstatus]",
+    "typeName": "string",
+  },
+  "assetname":{
+    "type": "string",
+    "info": "[assetname]",
+    "typeName": "string",
+  }
+}

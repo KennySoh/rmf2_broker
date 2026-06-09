@@ -1,0 +1,22 @@
+node_modules
+data_volume
+source/**/node_modules
+package-lock.json
+source-bk.zip
+source.tar.gz
+deploy.*.tar.gz
+build/backup
+build/deploy
+build/temp
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+*.swp
+.idea/
+
+# OS
+.DS_Store

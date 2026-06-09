@@ -1,0 +1,17 @@
+BTActionNodeStatusMessage:
+  description:
+  properties:
+    taskid:
+      description: ID of the BT action node
+      type: string
+    tasktype:
+      description: Type of the BT action node
+      type: string
+    taskstatus:
+      description: Status of the BT action node
+      type: string
+    assetname:
+      description: Name of asset
+      type: string
+ 
+ 

@@ -1,0 +1,35 @@
+{
+	"name": "@rmf/sharedlibrary",
+	"description": "c",
+	"main": "./target/index.js",
+	"scripts": {
+		"test": "node test.js",
+		"build": "rm -rf target & tsc",
+		"build:prod": "rm -rf target & cross-env NODE_OPTIONS=--openssl-legacy-provider node ../../node_modules/webpack/bin/webpack.js --config ./webpack.config.js",
+		"clean": "rm -rf target & rm ./package-lock.json"
+	},
+	"author": {
+		"name": "Wu Sin Wah",
+		"email": "wusw@artc.a-star.edu.sg",
+		"url": "https://www.a-star.edu.sg/artc"
+	},
+	"license": "UNLICENSED",
+	"dependencies": {
+		"log4js":"6.9.1",
+		"swagger-ui-express":"5.0.1",
+        "body-parser": "^1.20.2",
+		"multer":"1.4.5-lts.1"
+	},
+	"devDependencies": {
+		"@types/multer": "^1.4.11",
+		"@types/node": "18",
+		"@types/js-yaml": "^4.0.9",
+		"@types/swagger-ui-express": "^4.1.6",
+		"@types/express": "^4.17.21",
+		"typescript": "5.4.5",
+		"webpack-node-externals": "^3.0.0"
+	},
+	"version": "0.1.0",
+	"types": "./source",
+	"private": true
+}

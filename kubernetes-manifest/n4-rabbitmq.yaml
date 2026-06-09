@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rabbitmq
+  labels:
+    app: rabbitmq
+spec:
+  replicas: 1 
+  selector:
+    matchLabels:
+      app: rabbitmq
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+    spec:
+      containers:
+        - name: rabbitmq
+          image: rabbitmq:3-management
+          ports:
+            - containerPort: 5672   
+            - containerPort: 15672  
+          env:
+            - name: EXPOSED_AMQP
+              value: "5672" 
+            - name: PORT_AMQP
+              value: "5672"  
+            - name: EXPOSED_AMQP_ADMIN
+              value: "15672"  
+            - name: PORT_AMQP_ADMIN
+              value: "15672"  
+            - name: HOST_AMQP
+              value: "rabbitmq-host"  
+          livenessProbe:
+            exec:
+              command:
+                - "rabbitmq-diagnostics"
+                - "-q"
+                - "ping"
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            exec:
+              command:
+                - "rabbitmq-diagnostics"
+                - "-q"
+                - "ping"
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+spec:
+  type: ClusterIP
+  ports:
+    - name: rabbitmq
+      port: 5672
+      targetPort: 5672
+    - name: amqp-admin
+      port: 15672
+      targetPort: 15672
+  selector:
+    app: rabbitmq

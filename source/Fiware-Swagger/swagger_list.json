@@ -1,0 +1,40 @@
+{
+    "ngsi-v2":{
+        "alias":"NGSI-V2 Swagger",
+        "source":"./public/static/ngsi-v2.json",
+        "internal":{"url":"http://${HOST_NGSI_V2}:${PORT_NGSI_V2}","description":""},
+        "external":{"url":"${PROXY_EXPOSED}/ngsi-v2","desc":"public exposed host"},
+        "test":{"url":"http://localhost:${EXPOSED_NGSI_V2}","description":""}
+    },
+    "ngsi-ld":{
+        "alias":"NGSI-LD Swagger",
+        "source":"./public/static/ngsi-ld.json",
+        "internal":{"url":"http://${HOST_NGSI_LD}:${PORT_NGSI_LD}","description":""},
+        "external":{"url":"${PROXY_EXPOSED}/ngsi-ld","desc":"public exposed host"},
+        "test":{"url":"http://localhost:${EXPOSED_NGSI_LD}","description":""}
+    },
+    "connectivity":{
+        "alias":"Database Connect",
+        "source":"http://${HOST_CONNECTOR}:${PORT_CONNECTOR}/swaggrer.json",
+        "internal":{"url":"http://${HOST_CONNECTOR}:${PORT_CONNECTOR}"},
+        "external":{"url":"http://localhost:${EXPOSED_CONNECTOR}"}
+    },
+    "event-manager":{
+        "alias":"Event Manager",
+        "source":"http://${HOST_EVENT_MGR}:${PORT_EVENT_MGR}/swaggrer.json",
+        "internal":{"url":"http://${HOST_EVENT_MGR}:${PORT_EVENT_MGR}"},
+        "external":{"url":"http://localhost:${EXPOSED_EVENT_MGR}"}
+    },
+    "proxy-server":{
+        "alias":"RMF Broker Proxy",
+        "source":"http://${HOST_RMF_PROXY}:${PORT_RMF_PROXY}/swaggrer.json",
+        "internal":{"url":"http://${HOST_RMF_PROXY}:${PORT_RMF_PROXY}"},
+        "external":{"url":"http://localhost:${EXPOSED_RMF_PROXY}"}
+    },
+    "data-logger":{
+        "alias":"RMF Data Logger",
+        "source":"http://${HOST_LOGGER}:${PORT_LOGGER}/swaggrer.json",
+        "internal":{"url":"http://${HOST_LOGGER}:${PORT_LOGGER}"},
+        "external":{"url":"http://localhost:${EXPOSED_LOGGER}"}
+    }
+}

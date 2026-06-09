@@ -1,0 +1,55 @@
+{
+    "version": "0.2.0",
+    "dependencies": {
+		"env-cmd":"10.1.0",
+		"cross-env": "7.0.3"
+    },
+    "devDependencies": {
+        "webpack": "^5.93.0",
+        "webpack-cli": "^4.10.0",
+        "webpack-node-externals": "^3.0.0",
+        "ts-loader": "^4.5.0",
+        "typescript": "^5.4.5",
+        "stream-browserify": "^3.0.0"
+    },
+    "scripts": {
+        "setup:1":"node ./build/scripts/project_util.js source -q rm ./package-lock.json && node ./build/scripts/project_util.js source -q rm -rf ./node_modules",
+        "reinstall": "npm run setup:1 && npm i . && node ./build/scripts/project_util.js source npm install .  --production",
+        "install:dev": "npm run setup:1 && npm i . && node ./build/scripts/project_util.js source npm install . --dev",
+        "prebuild":"docker image rm -f rmf-base & docker build -f ./Containers/rmf-base.Dockerfile . -t mctdis/rmf-base",
+        "docker":"npm run prebuild & docker compose -f compose.yaml up -d",
+
+
+        "build:dev": "node ./build/scripts/project_util.js source npm run build",
+        "build": "npm run build:q && npm run build:ui",
+        "build:q": "node ./build/scripts/project_util.js source -q npm run build",
+        "build:prod": "node ./build/scripts/project_util.js source cp ../../build/scripts/webpack.config.js . & node ./build/scripts/project_util.js source npm i webpack-node-externals  &  node ./build/scripts/project_util.js source npm run build:prod && node ./build/scripts/project_util.js source rm ./webpack.config.js",
+        "build:ui": "cd ./source/Fiware-Swagger && npm run build:ui",
+
+        
+        "revert":"tar -zxvf source.tar.gz -C .",
+        "clean": "node ./build/scripts/project_util.js source -q npm run clean",
+        "clean:deep": "node ./build/scripts/project_util.js source -q npm run clean && node ./build/scripts/project_util.js source -q rm -rf ./node_modules",
+        
+        "test:v1": "cd ./source/applications  & cross-env APP_NAME=ItConnector & npm run test:v1",
+        "test:swagger": "cd ./source/applications & cross-env APP_NAME=Swagger PROD=1 & npm run test:swagger",  
+        "test:event": "cd ./source/applications & cross-env APP_NAME=EventMgr PROD=1 npm run test:event",
+        "test:proxy": "cd ./source/applications & cross-env APP_NAME=RMF_PROXY PROD=1 npm run test:proxy",
+
+        "start:monitor": "cd ./source/applications & cross-env APP_NAME=RMF_MONITOR PROD=1 npm run start:monitor",
+
+        "start:v1": "cd ./source/applications  & cross-env APP_NAME=ItConnector & npm run start:v1",
+        "start:swagger": "cd ./source/applications & cross-env APP_NAME=Swagger PROD=1 & npm run start:swagger",
+        "start:event": "cd ./source/applications & cross-env APP_NAME=EventMgr PROD=1 npm run start:event",
+        "start:proxy": "cd ./source/applications & cross-env APP_NAME=RMF_PROXY PROD=1 npm run start:proxy",
+
+        "start:logger": "cd ./source/applications & cross-env APP_NAME=RMF_PROXY PROD=1 npm run start:logger",
+
+        "prepare:prod": "npm run clean:deep &&  tar -zcf source.tar.gz ./source  && npm run setup & npm run build:prod & npm run build:ui & node ./build/scripts/project_util source rm -rf source && node project_util source rm -rf node_modules && npm run backup &&  tar -zcf deploy.prod.tar.gz ./build/archive & npm run revert" ,
+        "prepare:dev": "npm run clean:deep &&  tar -zcf source.tar.gz ./source && npm run setup & npm run build:q & npm run build:ui & node ./build/scripts/project_util source rm -rf source && node project_util source rm -rf node_modules && npm run backup &&   tar -zcf deploy.prod.tar.gz ./build/archive & npm run revert" ,
+        
+        "seed":"cd ./source/applications & cross-env APP_NAME=EventMgr PROD=1 npm run seed",
+        
+        "deploy":"rm -rf ./build/temp && npm run clean && npm run setup:1 && npm run build:prod  && npm run build:ui && node ./build/scripts/project_util.js source -q rm -rf ./node_modules &  node ./build/scripts/cmd.js md ./build/temp/build/scripts  &  node ./build/scripts/cmd.js md ./build/temp/Containers && cp -r ./source ./build/temp/source & node ./build/scripts/project_util.js ./build/temp/source -q rm -rf ./source   && cp -r ./Containers ./build/temp && cp -r ./build/scripts ./build/temp/build & cp -r *.yaml ./build/temp & cp package.json ./build/temp/package.json & cp -r .env* ./build/temp & cd ./build/temp & tar -zcf ../model.tar.gz . & cd ../.. & node ./build/scripts/cmd.js mv ./build/model.tar.gz ./build/deploy/model-{DT}.tar.gz"
+    }
+}

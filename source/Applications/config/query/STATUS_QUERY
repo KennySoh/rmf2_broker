@@ -1,0 +1,41 @@
+{
+  "mode": "keyvalue",
+  "column": "child",
+  "key": "param",
+  "value": "value",
+  "name": "child",
+  "source": {
+    "mode": "outer",
+    "key": {
+      "id": "id"
+    },
+    "hierarchy": true,
+    "left": {
+      "mode": "normal",
+      "key": {
+        "id": "id"
+      },
+      "hierarchy": false,
+      "left": {
+        "mode": "table",
+        "connection": "@SYSTEM@",
+        "schema": "SYSTEM",
+        "table": "DatabaseConnection"
+      },
+      "right": {
+        "mode": "table",
+        "connection": "@SYSTEM@",
+        "schema": "SYSTEM",
+        "table": "@status"
+      },
+      "childName": "status"
+    },
+    "right": {
+      "mode": "table",
+      "connection": "@SYSTEM@",
+      "schema": "SYSTEM",
+      "table": "DatabaseParam"
+    },
+    "child": "param"
+  }
+}

@@ -1,0 +1,49 @@
+{
+	"name": "@rmf/apps",
+	"description": "RMF development with TCP logger",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"build": "rm -rf ./target & tsc",
+		"build:prod": "rm -rf target & tsc",
+		"env": "env-cmd --file ../../.env.local node ./test > .env",
+		"start:v1": "env-cmd -f ./.env cross-env MODE=PRODUCTION node ./target/Ngsi-v2 -logger",
+		"start:swagger": "env-cmd -f ./.env env-cmd -f ./.env.swagger cross-env MODE=PRODUCTION node ./target/Swagger",
+		"start:event": "env-cmd -f ./.env cross-env MODE=PRODUCTION node ./target/EventManager",
+		"start:logger": "env-cmd -f ./.env cross-env MODE=PRODUCTION node ./target/DataLogger",
+		"test:v1": "env-cmd --file ../../.env.local cross-env MODE=PRODUCTION node ./target/Ngsi-v2.js -logger",
+		"test:swagger": "env-cmd -f ../../.env.local env-cmd -f ./.env.swagger cross-env node ./target/Swagger -logger",
+		"test:event": "env-cmd --file ../../.env.local cross-env  node ./target/EventManager.js",
+		"start:proxy": "env-cmd -f ./.env cross-env MODE=PRODUCTION node ./target/RMF-proxy -logger",
+		"test:proxy": "env-cmd --file ../../.env.local cross-env  node ./target/RMF-proxy.js",
+		"clean": "rm -rf target & rm ./package-lock.json",
+		"seed": "env-cmd --file ../../.env.local cross-env  node ./target/tableSeed.js",
+
+		"start:monitor": "node ./target/Monitoring.js"
+	},
+	"author": {
+		"name": "Wu Sin Wah",
+		"email": "wusw@artc.a-star.edu.sg",
+		"url": "https://www.a-star.edu.sg/artc"
+	},
+	"license": "UNLICENSED",
+	"dependencies": {
+		"@rmf/broker-swagger": "file:../Fiware-Swagger",
+		"@rmf/data-loggers": "file:../DataLoggers",
+		"@rmf/databasedriver": "file:../DatabaseDriver",
+		"@rmf/drivers": "file:../DriverBaseClasses",
+		"@rmf/eventdriver": "file:../EventDriver",
+		"@rmf/eventmanager": "file:../EventManager",
+		"@rmf/it_connectors": "file:../DataConnectors",
+		"@rmf/orion": "file:../OrionBroker",
+		"@rmf/sharedlibrary": "file:../SharedLibrary",
+		"@rmf/webAppModule": "file:../RmfNodeJsWebApp",
+		"express": "4.21.1"
+	},
+	"devDependencies": {
+		"@types/express": "^4.17.21",
+		"webpack-node-externals": "^3.0.0"
+	},
+	"version": "0.1.0",
+	"types": "./source",
+	"private": true
+}

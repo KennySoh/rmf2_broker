@@ -1,0 +1,35 @@
+{
+	"name": "@rmf/eventdriver",
+	"description": "",
+	"main": "./target/index.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"build": "rm -rf target & tsc",
+		"build:prod": "rm -rf target & cross-env NODE_OPTIONS=--openssl-legacy-provider node ../../node_modules/webpack/bin/webpack.js --config ./webpack.config.js",
+		"clean": "rm -rf target & rm ./package-lock.json"
+	},
+	"author": {
+		"name": "Wu Sin Wah",
+		"email": "wusw@artc.a-star.edu.sg",
+		"url": "https://www.a-star.edu.sg/artc"
+	},
+	"license": "UNLICENSED",
+	"dependencies": {
+		"@rmf/drivers": "file:../DriverBaseClasses",
+		"@rmf/sharedlibrary": "file:../SharedLibrary",
+		"amqplib": "^0.10.4",
+		"log4js": "6.9.1",
+		"mqtt": "^5.6.2",
+		"uuid": "10.0.0"
+	},
+	"devDependencies": {
+		"@types/amqplib": "^0.10.5",
+		"@types/log4js": "^2.3.5",
+		"@types/mqtt": "^2.5.0",
+		"@types/uuid": "^10.0.0",
+		"webpack-node-externals": "^3.0.0"
+	},
+	"version": "0.1.0",
+	"types": "./source",
+	"private": true
+}

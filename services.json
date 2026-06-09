@@ -1,0 +1,78 @@
+[
+  {
+    "name": "scorpio",
+    "host": "${HOST_NGSI_LD}",
+    "port": [],
+    "desc": "NGSI-LD Context broker"
+  },
+  {
+    "name": "postgres",
+    "host": "${HOST_POSTGRES}",
+    "port": []
+  },
+  {
+    "name": "proxy",
+    "host": "${HOST_PROXY}",
+    "port": [
+      {
+        "exposed": "${EXPOSED_PROXY}",
+        "actual": "${PORT_PROXY}"
+      }
+    ]
+  },
+  {
+    "name": "redis",
+    "host": "${HOST_REDIS}",
+    "port": []
+  },
+  {
+    "name": "mongodb",
+    "host": "${HOST_MONGO}",
+    "port": []
+  },
+  {
+    "name": "orion",
+    "host": "${HOST_NGSI_V2}",
+    "port": []
+  },
+  {
+    "name": "rabbitmq",
+    "host": "${HOST_AMQP}",
+    "port": [
+      {
+        "exposed": "${EXPOSED_AMQP_ADMIN}",
+        "actual": "${PORT_AMQP_ADMIN}"
+      }
+    ]
+  },
+  {
+    "name": "eventmgr",
+    "host": "${HOST_EVENT_MGR}",
+    "port": [
+      {
+        "exposed": "${EXPOSED_EVENT_MGR}",
+        "actual": "${PORT_EVENT_MGR}"
+      }
+    ]
+  },
+  {
+    "name": "it-connector",
+    "host": "${HOST_CONNECTOR}",
+    "port": [
+      {
+        "exposed": "${EXPOSED_CONNECTOR}",
+        "actual": "${PORT_CONNECTOR}"
+      }
+    ]
+  },
+  {
+    "name": "rmf-swagger",
+    "host": "${HOST_SWAGGER}",
+    "port": [
+      {
+        "exposed": "${EXPOSED_SWAGGER}",
+        "actual": "${PORT_SWAGGER}"
+      }
+    ]
+  }
+]

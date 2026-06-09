@@ -1,0 +1,1 @@
+setTimeout((()=>{const e=document.querySelector(".topbar-wrapper svg"),t=document.createElement("img");t.setAttribute("src","/home.png"),t.setAttribute("height","40px"),e.parentNode.replaceChild(t,e),t.addEventListener("click",(()=>{location.replace("/")}))}),100);

@@ -1,0 +1,30 @@
+{
+	"name": "@rmf/data-loggers",
+	"description": "",
+	"main": "./target/index.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"build": "rm -rf target & tsc",
+		"build:prod": "rm -rf target & cross-env NODE_OPTIONS=--openssl-legacy-provider node ../../node_modules/webpack/bin/webpack.js --config ./webpack.config.js",
+		"clean": "rm -rf target & rm ./package-lock.json"
+	},
+	"author": {
+		"name": "Wu Sin Wah",
+		"email": "wusw@artc.a-star.edu.sg",
+		"url": "https://www.a-star.edu.sg/artc"
+	},
+	"license": "UNLICENSED",
+	"dependencies": {
+		"@rmf/drivers": "file:../DriverBaseClasses",
+		"@rmf/sharedlibrary": "file:../SharedLibrary",
+		"@rmf/webAppModule": "file:../RmfNodeJsWebApp",
+		"uuid": "^11.0.2"
+	},
+	"devDependencies": {
+		"@types/express": "^4.17.21",
+		"@types/uuid": "^10.0.0"
+	},
+	"version": "0.1.0",
+	"types": "./source",
+	"private": true
+}
